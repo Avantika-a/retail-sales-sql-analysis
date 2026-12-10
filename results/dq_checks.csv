@@ -1,0 +1,11 @@
+check_name,problems
+fact rows without a matching customer,0
+fact rows without a matching store,0
+fact rows without a matching product,0
+fact rows without a matching date,0
+duplicate sale_id,0
+duplicate product_key in dim_product,0
+"revenue <> quantity x unit_price x (1 - discount), beyond rounding",0
+fact category differs from product category,0
+sale dated before customer joined,0
+null or non-positive quantity / price,0

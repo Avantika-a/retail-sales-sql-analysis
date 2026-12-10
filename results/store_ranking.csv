@@ -1,0 +1,21 @@
+store_name,region,store_type,revenue,gross_margin_pct,customers,revenue_rank,rank_in_region
+Austin Flagship,South,Flagship,433654.59,32.6,744,1,1
+Atlanta Store,South,Standard,213294.93,33.6,493,2,2
+Sacramento Store,West,Standard,199543.26,32.7,448,3,1
+Charlotte Store,South,Standard,174891.04,31.9,372,4,3
+Pittsburgh Store,East,Standard,145126.27,31.7,258,5,1
+Hartford Store,East,Standard,132558.45,32.4,221,6,2
+Portland Flagship,West,Flagship,131694.71,29.6,324,7,2
+Philadelphia Store,East,Standard,128262.01,32.8,254,8,3
+Phoenix Store,West,Standard,120509.64,32.2,273,9,3
+Salt Lake City Store,West,Standard,118633.44,34.4,231,10,4
+Milwaukee Store,North,Standard,110155.41,32.2,274,11,1
+Detroit Store,North,Standard,80472.79,33.8,183,12,2
+Tampa Store,South,Standard,80068.82,31.7,262,13,4
+Richmond Store,East,Standard,67479.19,33.5,220,14,4
+Columbus Outlet,North,Outlet,66518.7,32.6,185,15,3
+Nashville Store,South,Standard,66408.01,30.2,170,16,5
+Baltimore Store,East,Standard,63403.89,33.8,167,17,5
+Madison Outlet,North,Outlet,51466.07,32.6,135,18,4
+Denver Outlet,West,Outlet,45465.87,32.2,178,19,5
+Minneapolis Outlet,North,Outlet,39132.79,32.9,130,20,5

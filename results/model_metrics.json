@@ -1,0 +1,52 @@
+{
+  "weekly_forecast": {
+    "horizon_weeks": 12,
+    "test": "2025-10-06 to 2025-12-22",
+    "model_mape_pct": 11.03,
+    "model_r2": 0.046,
+    "baseline_seasonal_naive_mape_pct": 18.02,
+    "baseline_linear_trend_mape_pct": 11.77,
+    "total_revenue_error_pct": -4.5,
+    "rolling_backtest": [
+      {
+        "origin": "2025-01-27",
+        "mape_model": 12.96,
+        "mape_trend_only": 12.56,
+        "mape_seasonal_naive": 20.02
+      },
+      {
+        "origin": "2025-04-21",
+        "mape_model": 9.26,
+        "mape_trend_only": 9.3,
+        "mape_seasonal_naive": 15.85
+      },
+      {
+        "origin": "2025-07-14",
+        "mape_model": 12.93,
+        "mape_trend_only": 9.22,
+        "mape_seasonal_naive": 20.77
+      },
+      {
+        "origin": "2025-10-06",
+        "mape_model": 11.03,
+        "mape_trend_only": 11.77,
+        "mape_seasonal_naive": 18.02
+      }
+    ]
+  },
+  "segmentation": {
+    "features": "log recency, log frequency, log monetary, avg discount, categories, electronics share (standardised)",
+    "silhouette_by_k": {
+      "2": 0.2605,
+      "3": 0.2201,
+      "4": 0.2081,
+      "5": 0.2013,
+      "6": 0.2045,
+      "7": 0.1974,
+      "8": 0.1827
+    },
+    "chosen_k": 3,
+    "bootstrap_stability_ari_mean": 0.92,
+    "bootstrap_stability_ari_min": 0.805
+  }
+}
