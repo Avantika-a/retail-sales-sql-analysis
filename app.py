@@ -45,7 +45,7 @@ def q(sql, *p):
     return con().execute(sql, list(p)).df()
 
 
-st.title("Retail Sales Dashboard — 2024–2025")
+st.title("Retail Sales Dashboard: 2024–2025")
 regions = q("SELECT DISTINCT region FROM sales ORDER BY 1").region.tolist()
 cats = q("SELECT DISTINCT category FROM sales ORDER BY 1").category.tolist()
 f = st.columns([1, 2, 2])
@@ -95,7 +95,7 @@ with tab2:
         fig = go.Figure()
         fig.add_scatter(x=w.week, y=w.revenue, name="Actual", line_color=SERIES[0])
         fig.add_scatter(x=w.week, y=w.forecast, name="Forecast", line=dict(color=SERIES[1], width=3))
-        fig.update_layout(title="Weekly revenue (all stores) — last 12 weeks held out", hovermode="x unified")
+        fig.update_layout(title="Weekly revenue (all stores): last 12 weeks held out", hovermode="x unified")
         st.plotly_chart(style(fig, 380), width="stretch")
         st.caption("Store/category filters do not apply to this model; it forecasts total company revenue. "
                    "The data is synthetic, so week-to-week noise sets a floor on accuracy.")

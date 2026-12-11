@@ -15,13 +15,13 @@ dim_store (20) ─────────┘
 
 A single `sales` view joins the fact table to all four dimensions, so every KPI query reads like the business question it answers.
 
-## Step 1 — Data quality (`sql/01_data_quality.sql`)
+## Step 1: Data quality (`sql/01_data_quality.sql`)
 
 Ten checks run before any analysis: orphaned foreign keys on all four joins, duplicate keys, category consistency between fact and dimension, sales dated before the customer joined, null or non-positive values, and whether `revenue = quantity × unit_price × (1 − discount)`. **All ten pass.**
 
-One finding worth noting: the revenue formula is off by up to **$0.03** on 2,530 lines when checked to the cent. That is rounding — `unit_price` is stored to the cent, then multiplied by quantity — so the check uses a rounding-aware tolerance. Separately, **566 discounted lines (1.3%) sell below cost**, losing $3,415 of margin.
+One finding worth noting: the revenue formula is off by up to **$0.03** on 2,530 lines when checked to the cent. That is rounding: `unit_price` is stored to the cent and then multiplied by quantity, so the check uses a rounding-aware tolerance. Separately, **566 discounted lines (1.3%) sell below cost**, losing $3,415 of margin.
 
-## Step 2 — KPIs (`sql/02_kpis.sql`)
+## Step 2: KPIs (`sql/02_kpis.sql`)
 
 | KPI | 2024 | 2025 |
 |---|---|---|
@@ -35,9 +35,9 @@ One finding worth noting: the revenue formula is off by up to **$0.03** on 2,530
 - **Growth:** monthly revenue grew from **$82,000 (Jan 2024) to $148,000 (Dec 2025)**, 1.8×; December 2025 was +28.7% year over year.
 - **Electronics drives revenue, Grocery drives traffic:** Electronics is **42% of revenue from 8.8% of sale lines** but has the lowest margin (20.3%). Grocery is **62% of lines but 12% of revenue**. Apparel has the best margin (51.0%).
 - **Discounts are expensive:** gross margin falls from **39.2% at full price to 14.8% at a 30% discount**. 59% of lines carry some discount.
-- **Brand tiers:** Standard earns the highest margin (35.3%), ahead of Premium (32.3%) and Budget (29.5%) — premium products are discounted no more often, they just carry thinner markups.
+- **Brand tiers:** Standard earns the highest margin (35.3%), ahead of Premium (32.3%) and Budget (29.5%). Premium products are discounted no more often; they just carry thinner markups.
 - **Customer concentration:** the **top 10% of customers generate 50.2% of revenue**; the top 30% generate 75%.
-- **Stores:** Austin Flagship is #1 with $433,655 — more than double the #2 store. All four Outlets rank in the bottom six. Austin is also the top destination for customers shopping away from their home city.
+- **Stores:** Austin Flagship is #1 with $433,655, more than double the #2 store. All four Outlets rank in the bottom six. Austin is also the top destination for customers shopping away from their home city.
 - **Weekly rhythm:** Saturday is the busiest day (19.8% of revenue), Friday second.
 
 ![Category mix](images/category_mix.png)
@@ -102,6 +102,6 @@ Outputs: `results/*.csv` (one per query), `results/model_metrics.json`, and `ima
 
 ## Data
 
-[Retail star schema](https://www.misata.studio/datasets/retail-star-schema) by Misata Studio — a **synthetic** dataset released under CC0 (public domain). No real customers or transactions. Included in `data/`; the publisher's notes are in `data/DATASET_README.md`.
+[Retail star schema](https://www.misata.studio/datasets/retail-star-schema) by Misata Studio, a **synthetic** dataset released under CC0 (public domain). No real customers or transactions. Included in `data/`; the publisher's notes are in `data/DATASET_README.md`.
 
 **Tools:** SQL (DuckDB), Python, pandas, LightGBM, scikit-learn, Plotly, Streamlit, matplotlib
